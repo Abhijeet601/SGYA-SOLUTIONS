@@ -1,0 +1,7 @@
+import type { Metadata } from "next";
+import { PageIntro } from "@/components/PageIntro";
+import EnquiryForm from "@/components/EnquiryForm";
+
+export const metadata: Metadata = { title: "Request a Quote", description: "Share your infrastructure project brief with SGYA Solution to start an enquiry." };
+
+export default function RequestQuotePage() { return <><PageIntro eyebrow="Request a quote" title="Send a project brief." intro="A useful first message includes the service area, location, broad scope, timing and any documents you can share." tint="yellow" /><section className="bg-white py-20"><div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[.75fr_1.25fr] lg:items-start"><div><h2 className="font-head text-3xl font-bold text-slate-900">What to include</h2><ul className="mt-6 space-y-4 text-slate-600">{["The service or technical solution you need", "Project location and current stage", "Known drawings, specifications or access constraints", "Your preferred way to continue the conversation"].map((item) => <li key={item} className="flex gap-3 leading-7"><span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#F97316]" />{item}</li>)}</ul><p className="mt-8 rounded-xl bg-[#F3F7FC] p-5 text-sm leading-7 text-slate-600">Forms are validation-ready, but this local build has no database or email provider configured. It will show an honest status instead of pretending the message was sent.</p></div><EnquiryForm type="quote" /></div></section></>; }

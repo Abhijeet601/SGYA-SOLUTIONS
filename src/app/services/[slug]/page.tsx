@@ -1,0 +1,16 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { PageIntro } from "@/components/PageIntro";
+import { services } from "@/lib/site";
+
+export function generateStaticParams() { return services.map((service) => ({ slug: service.slug })); }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; const service = services.find((item) => item.slug === slug); return { title: service?.title ?? "Service", description: service?.blurb }; }
+
+export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const service = services.find((item) => item.slug === slug);
+  if (!service) notFound();
+  const related = services.filter((item) => item.slug !== service.slug && item.kind === service.kind).slice(0, 3);
+  return <><PageIntro eyebrow={service.kind === "main" ? "Main service" : "Technical solution"} title={service.title} intro={service.blurb} tint={service.kind === "main" ? "yellow" : "blue"} /><section className="bg-white py-20"><div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1.05fr_.95fr]"><div className="space-y-6"><article className="rounded-2xl border border-slate-200 p-7"><p className="font-mono text-xs font-bold uppercase tracking-[.18em] text-[#F97316]">What it is</p><p className="mt-4 text-lg leading-8 text-slate-700">{service.what}</p></article><article className="rounded-2xl bg-[#F3F7FC] p-7"><p className="font-mono text-xs font-bold uppercase tracking-[.18em] text-[#0069C7]">Where it is used</p><p className="mt-4 text-lg leading-8 text-slate-700">{service.used}</p></article><article className="rounded-2xl bg-[#E9F7ED] p-7"><p className="font-mono text-xs font-bold uppercase tracking-[.18em] text-[#16832C]">Why it matters</p><p className="mt-4 text-lg leading-8 text-slate-700">{service.matters}</p></article></div><aside className="rounded-3xl bg-[#0069C7] p-8 text-white"><p className="font-mono text-xs uppercase tracking-[.18em] text-[#FFBF00]">Start a conversation</p><h2 className="mt-4 font-head text-3xl font-bold">Discuss a project requirement.</h2><p className="mt-4 leading-7 text-white/80">Share the context, location and scope you have. We will respond with the next practical step.</p><Link href="/request-quote" className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#FFBF00] px-5 py-3 font-head font-bold text-slate-900 hover:bg-white">Make an enquiry <ArrowUpRight size={18} /></Link><div className="mt-10 border-t border-white/20 pt-6"><p className="text-sm font-bold">Related services</p><ul className="mt-4 space-y-3">{related.map((item) => <li key={item.slug}><Link href={`/services/${item.slug}`} className="flex items-center gap-2 text-sm text-white/80 hover:text-white"><CheckCircle2 size={16} className="text-[#FFBF00]" />{item.title}</Link></li>)}</ul></div></aside></div></section><section className="border-t border-slate-200 bg-[#FFF8DE] py-8"><div className="mx-auto max-w-7xl px-6"><Link href="/services" className="inline-flex items-center gap-2 font-semibold text-[#0069C7]"><ArrowLeft size={16} />Back to all services</Link></div></section></>;
+}

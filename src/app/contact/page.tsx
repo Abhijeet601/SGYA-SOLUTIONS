@@ -1,0 +1,9 @@
+import type { Metadata } from "next";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { PageIntro } from "@/components/PageIntro";
+import EnquiryForm from "@/components/EnquiryForm";
+import { company } from "@/lib/site";
+
+export const metadata: Metadata = { title: "Contact", description: "Contact SGYA Solution in Khagaria, Bihar by phone or email, or send an enquiry." };
+
+export default function ContactPage() { return <><PageIntro eyebrow="Contact us" title="Let’s talk through the requirement." intro="Use the details below for a direct conversation or send an enquiry with a little context about your project." tint="blue" /><section className="bg-white py-20"><div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[.75fr_1.25fr] lg:items-start"><div className="space-y-5"><div className="rounded-2xl bg-[#F3F7FC] p-6"><MapPin className="text-[#0069C7]" /><h2 className="mt-5 font-head text-xl font-bold text-slate-900">Address</h2><address className="mt-2 not-italic leading-7 text-slate-600">{company.address}</address></div><div className="rounded-2xl bg-[#FFF8DE] p-6"><Phone className="text-[#F97316]" /><h2 className="mt-5 font-head text-xl font-bold text-slate-900">Phone</h2><a className="mt-2 block text-slate-700 hover:text-[#0069C7]" href={company.phoneHref}>{company.phone}</a></div><div className="rounded-2xl bg-[#E9F7ED] p-6"><Mail className="text-[#16832C]" /><h2 className="mt-5 font-head text-xl font-bold text-slate-900">Email</h2><a className="mt-2 block break-all text-slate-700 hover:text-[#0069C7]" href={`mailto:${company.email}`}>{company.email}</a></div><div className="overflow-hidden rounded-2xl border border-slate-200"><iframe title="Map showing SGYA Solution location in Khagaria, Bihar" src="https://www.openstreetmap.org/export/embed.html?bbox=86.45%2C25.49%2C86.52%2C25.55&layer=mapnik" className="h-56 w-full border-0" loading="lazy" /></div></div><EnquiryForm /></div></section></>; }

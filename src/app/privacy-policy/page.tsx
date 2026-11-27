@@ -1,0 +1,5 @@
+import type { Metadata } from "next";
+import { PageIntro } from "@/components/PageIntro";
+
+export const metadata: Metadata = { title: "Privacy Policy", description: "Privacy information for the SGYA Solution website." };
+export default function PrivacyPolicyPage() { return <><PageIntro eyebrow="Legal" title="Privacy Policy" intro="A plain-language outline for this website. Add the final legal wording before production launch." tint="blue" /><section className="bg-white py-20"><div className="prose prose-slate mx-auto max-w-3xl px-6"><h2>Information you choose to share</h2><p>If you contact SGYA through an email link or a configured website form, the information you provide may be used to respond to your enquiry.</p><h2>Current local build</h2><p>The local build does not store or transmit form submissions because no database or email service is configured.</p><h2>Third-party services</h2><p>Map content on the contact page is provided through OpenStreetMap. Review the final production privacy wording for any services enabled at deployment.</p><h2>Contact</h2><p>For privacy questions, email sanjayre2022@gmail.com.</p></div></section></>; }
