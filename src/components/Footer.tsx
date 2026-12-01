@@ -11,5 +11,6 @@ export default function Footer() {
       <div className="space-y-3 text-sm text-slate-600"><h2 className="mb-4 font-head text-lg font-bold text-slate-900">Contact</h2><address className="not-italic leading-6">{company.address}</address><p><a className="hover:text-[#0069C7]" href={company.phoneHref}>{company.phone}</a></p><p><a className="break-all hover:text-[#0069C7]" href={`mailto:${company.email}`}>{company.email}</a></p></div>
     </div>
     <div className="border-t border-slate-200"><div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 px-6 py-5 text-xs text-slate-500"><p>© {new Date().getFullYear()} {company.name}. All rights reserved.</p><p className="flex gap-5"><Link href="/privacy-policy" className="hover:text-[#0069C7]">Privacy Policy</Link><Link href="/terms-and-conditions" className="hover:text-[#0069C7]">Terms &amp; Conditions</Link></p></div></div>
+    <div className="border-t border-slate-200 bg-white/40"><div className="mx-auto max-w-7xl px-6 py-3 text-center text-xs text-slate-500">Managed by <a href="https://ards.in/" target="_blank" rel="noreferrer" className="font-semibold text-[#0069C7] transition hover:text-[#16832C]">Alpenrose Digital Solutions</a></div></div>
   </footer>;
 }

@@ -8,6 +8,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { commitments, company, services, technicalSolutions } from "@/lib/site";
 import ClientShowcase from "./ClientShowcase";
 import ServiceImageGallery from "./ServiceImageGallery";
+import ManpowerOutsourcing from "./ManpowerOutsourcing";
 
 const commitmentIcons = [ShieldCheck, CheckCircle2, Gauge, Sparkles];
 const headlineLines = [["Engineering", "Excellence."], ["Building", "Tomorrow."]];
@@ -77,6 +78,8 @@ export default function Hero() {
     <section className="bg-white py-24"><div className="mx-auto max-w-7xl px-6"><Reveal><div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr] lg:items-center"><div><p className="font-mono text-xs font-bold uppercase tracking-[.2em] text-[#F97316]">Project reference</p><h2 className="mt-4 font-head text-4xl font-bold text-slate-900 sm:text-5xl">Professional presentation. Clear boundaries.</h2><p className="mt-5 max-w-xl text-lg leading-8 text-slate-600">The BTT-ARJ/RVNL-PROJECT reference is presented with the supplied documentation context and without claiming completion, award or current status.</p><Link href="/projects/btt-arj-rvnl-project" className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#0069C7] px-5 py-3.5 font-head font-bold text-white transition hover:bg-[#16832C]">View project reference <ArrowUpRight size={17} /></Link></div><div className="relative overflow-hidden rounded-[2rem] bg-[#F3F7FC] p-3"><div className="relative min-h-[20rem] overflow-hidden rounded-[1.5rem]"><Image src="/hero/industrial-electrician.jpg" alt="Illustrative industrial electrical maintenance image, not a photograph of the referenced project" fill loading="lazy" sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" style={{ objectPosition: "center 64%" }} /><div className="absolute inset-0 bg-gradient-to-t from-[#071525]/90 via-transparent to-transparent" /><div className="absolute bottom-6 left-6"><p className="font-mono text-xs uppercase tracking-[.18em] text-[#FFBF00]">BTT-ARJ/RVNL-PROJECT</p><p className="mt-2 font-head text-2xl font-bold text-white">Industrial Electrical Systems</p></div></div></div></div></Reveal></div></section>
 
     <ServiceImageGallery />
+
+    <ManpowerOutsourcing />
 
     <ClientShowcase compact />
 
