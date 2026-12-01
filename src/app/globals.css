@@ -14,6 +14,15 @@ a { color: inherit; text-decoration: none; }
 .soft-shadow { box-shadow: 0 16px 42px rgba(19, 65, 105, .10); }
 /* The interactive service hotspots remain available; the supplementary live-system callout is intentionally hidden. */
 main > section:first-child [role="region"] > .bottom-3.right-0 { display: none; }
+.footer-managed { position: relative; overflow: hidden; border-top: 1px solid rgb(255 255 255 / .18); background: linear-gradient(115deg, #0069c7, #6d28d9, #f97316, #0069c7); background-size: 300% 300%; animation: footer-gradient 11s ease infinite; }
+.footer-managed::before { position: absolute; inset: -110% 30% auto -30%; width: 35%; height: 320%; border-radius: 9999px; background: rgb(255 191 0 / .28); content: ""; filter: blur(20px); animation: footer-glow 6s ease-in-out infinite; }
+.footer-managed > div { position: relative; }
+.footer-managed-dot { display: inline-block; height: .5rem; width: .5rem; flex: 0 0 auto; border-radius: 9999px; background: #ffbf00; box-shadow: 0 0 0 5px rgb(255 191 0 / .18); animation: footer-pulse 1.8s ease-in-out infinite; }
+.footer-managed-spark { color: #ffbf00; animation: footer-spark 2.5s ease-in-out infinite; }
+@keyframes footer-gradient { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes footer-glow { 0%, 100% { transform: translateX(0) rotate(-18deg); opacity: .45; } 50% { transform: translateX(260%) rotate(18deg); opacity: .9; } }
+@keyframes footer-pulse { 0%, 100% { transform: scale(.85); opacity: .75; } 50% { transform: scale(1.2); opacity: 1; } }
+@keyframes footer-spark { 0%, 100% { transform: rotate(0deg) scale(.85); } 50% { transform: rotate(180deg) scale(1.2); } }
 .client-marquee { overflow: hidden; mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); }
 .client-marquee-track { display: flex; width: max-content; gap: 1rem; animation: client-slide-right 38s linear infinite; }
 .client-marquee:hover .client-marquee-track { animation-play-state: paused; }
