@@ -1,6 +1,7 @@
 "use client";
 import { FormEvent, useState } from "react";
 import { z } from "zod";
+import { company } from "@/lib/site";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name."),
@@ -27,6 +28,7 @@ export default function EnquiryForm({ type = "enquiry" }: { type?: "enquiry" | "
     <label className="block text-sm font-semibold text-slate-700">{type === "quote" ? "Tell us about the project" : "How can we help?"}<textarea name="message" required rows={6} className="mt-2 w-full resize-y rounded-lg border border-slate-300 px-4 py-3 font-normal outline-none focus:border-[#0069C7]" /></label>
     <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
     <button type="submit" className="rounded-lg bg-[#0069C7] px-6 py-3.5 font-head font-bold text-white transition hover:bg-[#16832C]">{type === "quote" ? "Request a quote" : "Send enquiry"}</button>
+    <p className="text-sm leading-6 text-slate-600">Prefer email? {company.emails.map((email, index) => <span key={email}>{index > 0 && " or "}<a className="font-semibold text-[#0069C7] hover:text-[#16832C]" href={`mailto:${email}`}>{email}</a></span>)}.</p>
     {status && <p role={status.kind === "error" ? "alert" : "status"} className={`rounded-lg px-4 py-3 text-sm ${status.kind === "error" ? "bg-red-50 text-red-700" : "bg-[#FFF8DE] text-slate-700"}`}>{status.text}</p>}
   </form>;
 }

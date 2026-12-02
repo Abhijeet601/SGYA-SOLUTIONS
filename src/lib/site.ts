@@ -6,7 +6,7 @@ export const company = {
   address: "Shree Uma Complex, Near Gyani Chowk, Kutubpur, Bakhri Road, Khagaria, Bihar - 851204, India",
   phone: "+91 9330777707",
   phoneHref: "tel:+919330777707",
-  email: "sanjayre2022@gmail.com",
+  emails: ["info@sgyasolution.com", "sgyasolution@gmail.com"],
   website: "www.sgyasolution.com",
   tagline: "Engineering Excellence. Building Tomorrow.",
 };
@@ -39,7 +39,7 @@ export const nav = [
 
 export const clients = [
   { name: "Spime Technology Private Limited", logo: "/Clients/1. Spime Technology Private Limited.jpeg" },
-  { name: "Abdullah Naif Abdullah – Al Subaie Trading Est.", logo: "/Clients/Abdullah Naif Abdullah – Al Subaie Trading Est..jpeg" },
+  { name: "Abdullah Naif Abdullah - Al Subaie Trading Est.", logo: "/Clients/Abdullah Naif Abdullah - Al Subaie Trading Est..jpeg" },
   { name: "Gemstone Trading Establishment", logo: "/Clients/Gemstone Trading Establishment.jpeg" },
   { name: "Manoj Enterprises", logo: "/Clients/Manoj Enterprises.jpeg" },
   { name: "Ridha Zain Al Zain Contracting & Trading Est.", logo: "/Clients/Ridha Zain Al Zain Contracting & Trading Est..jpeg" },
